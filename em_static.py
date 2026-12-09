@@ -19,7 +19,13 @@ W_0 = 1 # [m]
 rho = 1000 # [kg/m^3]
 g = 9.8 # [m/s^2]
 
-# Piezeoelectric constants
+# Convert piezoelectric strain coefficients into stress coefficients if needed
+def d_to_e(d,c):
+    s = np.linalg.inv(c)
+    e = d*s
+    return ufl.as_tensor(e)
+
+# Piezeoelectric constants (alpha quartz)
 C_E = ufl.as_tensor(([86.74, 6.99, 11.91, 17.91, 0, 0],
                      [6.99, 86.74, 11.91, -17.91, 0, 0],
                      [11.91, 11.91, 107.2, 0, 0, 0],
